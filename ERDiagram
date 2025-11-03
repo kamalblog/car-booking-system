@@ -1,0 +1,42 @@
+┌───────────────────────────────┐
+│           User                │
+├───────────────────────────────┤
+│ id (PK)                       │
+│ name                          │
+│ email (encrypted, unique)     │
+│ password (bcrypt hashed)      │
+│ role (enum: 'admin','user')   │
+│ failedAttempts (int)          │
+│ lockUntil (datetime)          │
+└──────────────┬────────────────┘
+               │ 1..*
+               │
+               │
+               ▼
+┌───────────────────────────────┐
+│          Booking              │
+├───────────────────────────────┤
+│ id (PK)                       │
+│ userId (FK → User.id)         │
+│ carId  (FK → Car.id)          │
+│ startDate (datetime)          │
+│ endDate (datetime)            │
+│ status (enum: confirmed/cancelled) │
+└──────────────┬────────────────┘
+               │
+               │ many bookings can belong to one car
+               ▼
+┌───────────────────────────────┐
+│            Car                │
+├───────────────────────────────┤
+│ id (PK)                       │
+│ plateNumber (unique)          │
+│ make                          │
+│ model                         │
+│ type                          │
+│ city                          │
+│ pricePerDay (float)           │
+│ features (json)               │
+└───────────────────────────────┘
+
+
